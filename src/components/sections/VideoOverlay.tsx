@@ -150,9 +150,9 @@ export default function VideoOverlay() {
         onLoadedData={() => setLoaded(true)}
         onPause={() => !dismissed && videoRef.current?.play().catch(() => {})}
         className={`absolute inset-0 w-full h-full transition-opacity duration-1000 ${loaded ? "opacity-100" : "opacity-0"}`}
-        poster="/images/hero/hero-bg.jpg"
+        poster="/images/hero/hero-tvc-poster.jpg"
       >
-        <source src="/video/hero.mp4" type="video/mp4" />
+        <source src="/video/hero-tvc.mp4" type="video/mp4" />
       </video>
 
       <div className="absolute inset-0 bg-gradient-to-b from-black/50 via-transparent to-transparent" />
