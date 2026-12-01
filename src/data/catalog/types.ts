@@ -76,4 +76,5 @@ export interface CatalogProduct {
   };
   spaces?: string[];
   outdoor?: boolean;
+  isNew?: boolean;
 }

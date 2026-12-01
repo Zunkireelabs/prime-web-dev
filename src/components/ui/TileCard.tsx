@@ -144,6 +144,16 @@ function TileCard({ product, onClick }: TileCardProps) {
             </div>
           )}
 
+        {/* NEW tag */}
+        {product.isNew && (
+          <span
+            className="absolute text-[0.45rem] font-semibold tracking-[0.16em] uppercase bg-accent text-white"
+            style={{ top: "12px", left: "12px", padding: "4px 10px", borderRadius: "2px" }}
+          >
+            New
+          </span>
+        )}
+
         {/* Finish badge */}
         <span
           className="absolute text-[0.45rem] font-medium tracking-[0.12em] uppercase"

@@ -43,6 +43,7 @@ export const tileCatalog = defineType({
       title: "Size Label",
       type: "string",
       description: 'Display size, e.g. "600×1200MM" or "600×600MM & 400×400MM"',
+      validation: (rule) => rule.required(),
     }),
     defineField({
       name: "filterValue",
@@ -55,30 +56,35 @@ export const tileCatalog = defineType({
       title: "Design Count",
       type: "string",
       description: 'e.g. "59 designs"',
+      validation: (rule) => rule.required(),
     }),
     defineField({
       name: "types",
       title: "Finish Types",
       type: "string",
       description: 'e.g. "Glossy · High Gloss · Matt · Carving"',
+      validation: (rule) => rule.required(),
     }),
     defineField({
       name: "description",
       title: "Description",
       type: "text",
       rows: 2,
+      validation: (rule) => rule.required(),
     }),
     defineField({
       name: "coverImage",
       title: "Cover Image",
       type: "image",
       options: { hotspot: true },
+      validation: (rule) => rule.required(),
     }),
     defineField({
       name: "catalogPdf",
       title: "Catalog PDF",
       type: "file",
       options: { accept: ".pdf,application/pdf" },
+      validation: (rule) => rule.required(),
     }),
     defineField({
       name: "featured",
@@ -86,6 +92,13 @@ export const tileCatalog = defineType({
       type: "boolean",
       description: "Featured catalog appears larger in the catalog grid.",
       initialValue: false,
+    }),
+    defineField({
+      name: "isNew",
+      title: "Mark as New",
+      type: "boolean",
+      initialValue: false,
+      description: 'Shows a small "NEW" tag on the website. Untick when it is no longer new.',
     }),
     defineField({
       name: "sortOrder",

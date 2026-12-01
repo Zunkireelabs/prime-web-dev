@@ -49,6 +49,7 @@ const allProductsQuery = `
     application,
     spaces,
     hasMatchingFloor,
+    isNew,
     variants,
     image,
     imageRotation,
@@ -72,6 +73,7 @@ interface SanityProduct {
   application: string;
   spaces?: string[];
   hasMatchingFloor?: string;
+  isNew?: boolean;
   variants?: string[];
   image: any;
   imageRotation?: number;
@@ -138,6 +140,7 @@ async function generate() {
       application: p.application,
       spaces: p.spaces?.length ? p.spaces : undefined,
       hasMatchingFloor: p.hasMatchingFloor || undefined,
+      isNew: p.isNew || undefined,
       variants: p.variants || undefined,
       image: imageUrl,
       imageRotation: p.imageRotation || undefined,

@@ -321,6 +321,13 @@ export const tileProduct = defineType({
       initialValue: 100,
     }),
     defineField({
+      name: "isNew",
+      title: "Mark as New",
+      type: "boolean",
+      initialValue: false,
+      description: 'Shows a small "NEW" tag on the website. Untick when it is no longer new.',
+    }),
+    defineField({
       name: "hidden",
       title: "Hidden from website",
       type: "boolean",

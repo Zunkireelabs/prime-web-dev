@@ -44,14 +44,28 @@ function CatalogCard({
           <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
 
           {/* Count badge — bottom left */}
-          <div style={{ position: "absolute", bottom: "12px", left: "12px" }}>
-            <span
-              className="text-[0.55rem] font-semibold tracking-[0.15em] uppercase bg-white/95 backdrop-blur-sm text-ink"
-              style={{ padding: "6px 14px", display: "inline-block", borderRadius: "2px" }}
-            >
-              {cat.count}
-            </span>
-          </div>
+          {cat.count && (
+            <div style={{ position: "absolute", bottom: "12px", left: "12px" }}>
+              <span
+                className="text-[0.55rem] font-semibold tracking-[0.15em] uppercase bg-white/95 backdrop-blur-sm text-ink"
+                style={{ padding: "6px 14px", display: "inline-block", borderRadius: "2px" }}
+              >
+                {cat.count}
+              </span>
+            </div>
+          )}
+
+          {/* NEW tag — top left */}
+          {cat.isNew && (
+            <div style={{ position: "absolute", top: "12px", left: "12px" }}>
+              <span
+                className="text-[0.5rem] font-semibold tracking-[0.15em] uppercase bg-accent text-white"
+                style={{ padding: "6px 12px", display: "inline-block", borderRadius: "2px" }}
+              >
+                New
+              </span>
+            </div>
+          )}
 
           {/* Coming soon badge — top right */}
           {isComingSoon && (

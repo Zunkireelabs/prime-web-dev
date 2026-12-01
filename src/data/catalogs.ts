@@ -86,10 +86,21 @@ const EXTERNAL_PDF_OVERRIDES: Record<string, string> = {
     "https://cdn.sanity.io/files/3jv6o4t6/production/a606c68c19ee377ed6a424b9cf60064de200af41.pdf",
 };
 
+// Only slugs with a bundled file use the local path. Any newer catalog added in
+// Sanity (no file in /public/catalogs) uses its Sanity CDN PDF, so it never
+// points at a non-existent /catalogs/<slug>.pdf.
+const BUNDLED_PDF_SLUGS = new Set(
+  localCatalogEntries
+    .filter((c) => c.pdf?.startsWith("/catalogs/"))
+    .map((c) => c.slug)
+);
+
 export const catalogEntries: CatalogEntry[] =
   sanityCatalogs && sanityCatalogs.length > 0
     ? sanityCatalogs.map((c) => ({
         ...c,
-        pdf: EXTERNAL_PDF_OVERRIDES[c.slug] ?? `/catalogs/${c.slug}.pdf`,
+        pdf:
+          EXTERNAL_PDF_OVERRIDES[c.slug] ??
+          (BUNDLED_PDF_SLUGS.has(c.slug) ? `/catalogs/${c.slug}.pdf` : c.pdf),
       }))
     : localCatalogEntries;

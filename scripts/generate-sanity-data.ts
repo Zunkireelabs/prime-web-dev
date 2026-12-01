@@ -52,6 +52,7 @@ const queries = {
       coverImage,
       "pdf": catalogPdf.asset->url,
       featured,
+      isNew,
       sortOrder
     }
   `,
@@ -107,10 +108,25 @@ const contentTypes: ContentType[] = [
     key: "catalogs",
     query: queries.catalogs,
     outputFile: "sanity-catalogs.json",
-    // Only include catalogs that have been fully configured for display (have a count field set)
+    // A catalog is publishable when it has a slug, cover image and PDF. Display-only
+    // fields (count/types/description) must NOT gate visibility — a missing `count`
+    // once silently hid a whole catalog. Anything skipped is reported loudly.
     transform: (items) =>
       items
-        .filter((c) => c.count)
+        .filter((c) => {
+          const missing = [
+            !c.slug && "slug",
+            !c.coverImage && "coverImage",
+            !c.pdf && "catalogPdf",
+          ].filter(Boolean);
+          if (missing.length) {
+            const msg = `Catalog "${c.name}" NOT published — missing: ${missing.join(", ")}`;
+            console.warn(`⚠️  ${msg}`);
+            console.log(`::warning title=Catalog skipped::${msg}`);
+            return false;
+          }
+          return true;
+        })
         .map((c) => ({
           name: c.name,
           slug: c.slug || "",
@@ -122,6 +138,7 @@ const contentTypes: ContentType[] = [
           image: imageUrl(c.coverImage, 800),
           pdf: c.pdf || "",
           featured: c.featured || false,
+          isNew: c.isNew || undefined,
           sortOrder: c.sortOrder || 50,
         })),
   },

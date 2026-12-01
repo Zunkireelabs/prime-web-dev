@@ -266,6 +266,7 @@ export interface CatalogEntry {
   image: string;
   pdf?: string;
   featured?: boolean;
+  isNew?: boolean;
   sortOrder?: number;
 }
 

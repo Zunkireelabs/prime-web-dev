@@ -325,12 +325,11 @@ export default function Footer() {
                 style={{ display: "flex", alignItems: "center" }}
               >
                 <Image
-                  src="/images/zunkiee-labs-logo.png"
+                  src="/images/zunkiree-labs-mark.png"
                   alt="Zunkiree Labs"
-                  width={24}
-                  height={24}
+                  width={28}
+                  height={28}
                   unoptimized
-                  style={{ borderRadius: "50%" }}
                 />
               </span>
 
