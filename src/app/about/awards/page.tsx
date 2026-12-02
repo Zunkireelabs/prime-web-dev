@@ -80,6 +80,7 @@ function CertLightbox({
       </button>
       {pages && pages.length > 1 ? (
         <div
+          data-lenis-prevent
           className="max-h-[90vh] overflow-y-auto flex flex-col items-center cursor-default"
           style={{ gap: "16px", padding: "0 8px" }}
           onClick={(e) => e.stopPropagation()}

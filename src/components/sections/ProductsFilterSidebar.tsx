@@ -125,7 +125,7 @@ function FilterGroup({
               />
             )}
 
-            <ul className="max-h-[240px] overflow-y-auto" style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
+            <ul data-lenis-prevent className="max-h-[240px] overflow-y-auto" style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
               {filteredValues.map((v) => {
                 const isOn = selected.includes(v);
                 const isRadio = group.key === "size";
@@ -321,6 +321,7 @@ export default function ProductsFilterSidebar(props: Props) {
             }}
           />
           <div
+            data-lenis-prevent
             className="relative ml-auto h-full w-[85vw] max-w-sm bg-surface overflow-y-auto"
             style={{
               padding: "24px",

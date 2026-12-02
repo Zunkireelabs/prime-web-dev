@@ -342,6 +342,7 @@ export default function Header() {
         )}
       >
         <div
+          data-lenis-prevent
           className="h-full overflow-y-auto flex flex-col"
           style={{ padding: "clamp(88px, 14vw, 104px) clamp(20px, 5vw, 32px) clamp(28px, 5vw, 40px)" }}
         >

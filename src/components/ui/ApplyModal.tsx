@@ -141,6 +141,7 @@ export default function ApplyModal({ open, opening, onClose }: ApplyModalProps) 
     >
       <div
         ref={dialogRef}
+        data-lenis-prevent
         onMouseDown={(e) => e.stopPropagation()}
         style={{
           width: "100%",
