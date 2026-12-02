@@ -21,6 +21,10 @@ import {
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 
+// Certifications + awards — derived so the headline numbers never drift from the list.
+const totalCredentials = certificationsData.length + awardsData.length;
+
+
 const certIconMap: Record<string, LucideIcon> = {
   ShieldCheck,
   BadgeCheck,
@@ -35,10 +39,12 @@ const featuredAward = awardsData[0];
 /* ── Certificate Lightbox ── */
 function CertLightbox({
   src,
+  pages,
   alt,
   onClose,
 }: {
   src: string;
+  pages?: string[];
   alt: string;
   onClose: () => void;
 }) {
@@ -72,13 +78,33 @@ function CertLightbox({
       >
         <X size={22} strokeWidth={2} />
       </button>
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img
-        src={src}
-        alt={alt}
-        className="max-w-[92vw] max-h-[90vh] w-auto h-auto object-contain rounded-sm shadow-2xl cursor-default"
-        onClick={(e) => e.stopPropagation()}
-      />
+      {pages && pages.length > 1 ? (
+        <div
+          className="max-h-[90vh] overflow-y-auto flex flex-col items-center cursor-default"
+          style={{ gap: "16px", padding: "0 8px" }}
+          onClick={(e) => e.stopPropagation()}
+        >
+          {pages.map((p, i) => (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img
+              key={p}
+              src={p}
+              alt={`${alt} — page ${i + 1} of ${pages.length}`}
+              loading={i === 0 ? "eager" : "lazy"}
+              className="max-w-[92vw] w-auto h-auto rounded-sm shadow-2xl bg-white"
+              style={{ maxHeight: "none", width: "min(92vw, 760px)" }}
+            />
+          ))}
+        </div>
+      ) : (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img
+          src={src}
+          alt={alt}
+          className="max-w-[92vw] max-h-[90vh] w-auto h-auto object-contain rounded-sm shadow-2xl cursor-default"
+          onClick={(e) => e.stopPropagation()}
+        />
+      )}
     </div>
   );
 }
@@ -147,7 +173,7 @@ function AwardsHero() {
         <FadeIn delay={0.14}>
           <p className="body-lg text-white/50 max-w-lg leading-relaxed" style={{ marginBottom: "32px" }}>
             From Nepal&rsquo;s highest customs revenue award to international ISO
-            and SASO certifications — every credential represents our unwavering
+            SASO and BIS (India) certifications — every credential represents our unwavering
             commitment to excellence.
           </p>
         </FadeIn>
@@ -159,7 +185,7 @@ function AwardsHero() {
             </a>
             <div className="hidden sm:block" style={{ height: "16px", width: "1px", background: "var(--color-ink-on-dark-muted)" }} />
             <span className="text-[0.65rem] font-medium tracking-[0.2em] uppercase text-white/35">
-              <CountUp target={6} /> Certifications &middot; 3 Int&rsquo;l Standards
+              <CountUp target={totalCredentials} /> Certifications &middot; 4 Int&rsquo;l Standards
             </span>
           </div>
         </FadeIn>
@@ -169,10 +195,10 @@ function AwardsHero() {
 }
 
 export default function AwardsPage() {
-  const [lightbox, setLightbox] = useState<{ src: string; alt: string } | null>(null);
+  const [lightbox, setLightbox] = useState<{ src: string; alt: string; pages?: string[] } | null>(null);
 
-  const openLightbox = useCallback((src: string, alt: string) => {
-    setLightbox({ src, alt });
+  const openLightbox = useCallback((src: string, alt: string, pages?: string[]) => {
+    setLightbox({ src, alt, pages });
   }, []);
 
   return (
@@ -182,6 +208,7 @@ export default function AwardsPage() {
       {lightbox && (
         <CertLightbox
           src={lightbox.src}
+          pages={lightbox.pages}
           alt={lightbox.alt}
           onClose={() => setLightbox(null)}
         />
@@ -382,7 +409,7 @@ export default function AwardsPage() {
                       <div className="luxury-card-dark h-full flex flex-col overflow-hidden group" style={{ padding: "0" }}>
                         <button
                           className="relative overflow-hidden cursor-pointer bg-white border-0 p-0 w-full text-left"
-                          onClick={() => openLightbox(cert.image, cert.name)}
+                          onClick={() => openLightbox(cert.image, cert.name, cert.pages)}
                           aria-label={`View ${cert.name} certificate`}
                         >
                           <Image
@@ -495,7 +522,7 @@ export default function AwardsPage() {
                         <div className={`lg:col-span-5 ${isReversed ? "lg:order-2" : ""}`}>
                           <button
                             className="relative group cursor-pointer bg-transparent border-0 p-0 w-full text-left"
-                            onClick={() => openLightbox(cert.image, cert.name)}
+                            onClick={() => openLightbox(cert.image, cert.name, cert.pages)}
                             aria-label={`View ${cert.name} certificate`}
                           >
                             <div className="bg-surface-alt rounded-sm border border-ink/5" style={{ padding: "clamp(24px, 3vw, 32px)" }}>
@@ -584,8 +611,8 @@ export default function AwardsPage() {
             <div style={{ borderTop: "1px solid var(--color-accent-subtle)", borderBottom: "1px solid var(--color-accent-subtle)", padding: "48px 0" }}>
               <dl className="grid grid-cols-2 md:grid-cols-4" style={{ gap: "48px", textAlign: "center" }}>
                 {[
-                  { value: 6, suffix: "", label: "Active Certifications" },
-                  { value: 3, suffix: "", label: "Countries Recognized" },
+                  { value: totalCredentials, suffix: "", label: "Active Certifications" },
+                  { value: 4, suffix: "", label: "Countries Recognized" },
                   { value: 5, suffix: "+", label: "Years of Excellence" },
                   { value: 200, suffix: "+", label: "Nationwide Dealers" },
                 ].map((stat, i) => (

@@ -143,6 +143,8 @@ export interface CertificationEntry {
   label: string;
   icon: string;
   image: string;
+  /** Optional: every page of a multi-page certificate, shown in order in the viewer. */
+  pages?: string[];
   issuingBody: string;
   certificateNumber: string;
   standard?: string;
@@ -189,6 +191,20 @@ export const certificationsData: CertificationEntry[] = [
     scope: "Export-certified for Kingdom of Saudi Arabia",
     validFrom: "November 2024",
     validTo: "November 2027",
+    category: "export",
+  },
+  {
+    name: "BIS Certification (ISI Mark)",
+    label: "Indian Export Certification",
+    icon: "Globe",
+    image: "/images/certifications/bis-isi-licence-1.jpg",
+    pages: [1, 2, 3, 4, 5].map((n) => `/images/certifications/bis-isi-licence-${n}.jpg`),
+    issuingBody: "Bureau of Indian Standards, Government of India",
+    certificateNumber: "CM/L-4100368085",
+    standard: "IS 15622:2017",
+    scope: "Pressed ceramic tiles for floor and wall — licence to use the BIS Standard Mark",
+    validFrom: "October 2026",
+    validTo: "October 2027",
     category: "export",
   },
   {
